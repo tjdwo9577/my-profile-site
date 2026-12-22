@@ -1,0 +1,199 @@
+/* ==========================================================
+   김성재 프로필 사이트 - 커스텀 스타일 (블루 테마)
+   Tailwind로 처리하기 어려운 공통 컴포넌트와 애니메이션만 정의합니다.
+   ========================================================== */
+
+/* 기본 폰트 렌더링 */
+body {
+  font-family: 'Pretendard', 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 기술 스택 칩 */
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background-color: #ffffff;
+  border: 1px solid #dbeafe;
+  color: #334155;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.skill-chip:hover {
+  transform: translateY(-2px);
+  border-color: #3b82f6;
+  color: #2563eb;
+}
+.dark .skill-chip {
+  background-color: #0f172a;
+  border-color: #1e3a8a;
+  color: #cbd5e1;
+}
+.dark .skill-chip:hover {
+  border-color: #60a5fa;
+  color: #93c5fd;
+}
+
+/* 프로젝트 태그 */
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+.dark .tag {
+  background-color: #1e293b;
+  color: #93c5fd;
+}
+
+/* 프로젝트 카드 상단 강조선 */
+.project-card {
+  position: relative;
+  overflow: hidden;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.project-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* 스크롤 시 나타나는 애니메이션 */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 스크롤 내리면 내비게이션 배경 적용 */
+#navbar.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+}
+.dark #navbar.is-scrolled {
+  background-color: rgba(2, 6, 23, 0.85);
+  box-shadow: 0 1px 0 rgba(148, 163, 184, 0.12);
+}
+
+/* 내비게이션 링크: 호버 및 현재 섹션 표시 밑줄 */
+.nav-link {
+  position: relative;
+  padding: 0.25rem 0;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #2563eb;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  width: 100%;
+}
+.nav-link.is-active {
+  color: #2563eb;
+}
+.dark .nav-link::after,
+.dark .nav-link.is-active::after {
+  background: #60a5fa;
+}
+.dark .nav-link.is-active {
+  color: #60a5fa;
+}
+
+/* 우측 섹션 내비게이션 */
+.side-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  border: 2px solid #cbd5e1;
+  transition: all 0.3s ease;
+}
+.dark .side-dot {
+  background: #334155;
+  border-color: #334155;
+}
+.side-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #475569;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.dark .side-label {
+  color: #cbd5e1;
+  background-color: rgba(15, 23, 42, 0.9);
+}
+.side-link:hover .side-label {
+  opacity: 1;
+  transform: none;
+}
+.side-link:hover .side-dot {
+  border-color: #60a5fa;
+}
+.side-link.is-active .side-dot {
+  background: #2563eb;
+  border-color: #2563eb;
+  height: 28px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+.dark .side-link.is-active .side-dot {
+  background: #60a5fa;
+  border-color: #60a5fa;
+}
+.side-link.is-active .side-label {
+  color: #1d4ed8;
+}
+.dark .side-link.is-active .side-label {
+  color: #93c5fd;
+}
+
+/* 모바일 메뉴 링크 */
+.mobile-link:hover {
+  color: #2563eb;
+}
+
+/* 사용자가 모션 축소를 선호하면 애니메이션 제거 */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
